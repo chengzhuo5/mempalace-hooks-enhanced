@@ -1,0 +1,52 @@
+{
+  "_说明": "将此文件中的 hooks 配置合并到你自己的 ~/.claude/settings.json 的 hooks 字段中。不要直接替换整个文件。",
+  "_安装方式": "推荐运行 install.ps1 自动完成，不要手动复制。",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "pwsh -WindowStyle Hidden -NoProfile -ExecutionPolicy Bypass -File \"C:\\Users\\YOUR_USER\\.claude\\hooks\\mempal_session_start_hook.ps1\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "pwsh -WindowStyle Hidden -NoProfile -ExecutionPolicy Bypass -File \"C:\\Users\\YOUR_USER\\.claude\\hooks\\mempal_save_hook_v2.ps1\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "pwsh -WindowStyle Hidden -NoProfile -ExecutionPolicy Bypass -File \"C:\\Users\\YOUR_USER\\.claude\\hooks\\mempal_session_end_hook.ps1\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "pwsh -WindowStyle Hidden -NoProfile -ExecutionPolicy Bypass -File \"C:\\Users\\YOUR_USER\\.claude\\hooks\\mempal_precompact_hook.ps1\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}
