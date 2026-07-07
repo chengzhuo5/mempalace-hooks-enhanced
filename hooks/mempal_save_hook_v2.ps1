@@ -109,13 +109,12 @@ if ($sinceLast -ge $script:saveInterval -and $exchangeCount -gt 0) {
     # === 后台 mine transcript（捕获原始 tool output） ===
     $mempalaceBin = "$env:USERPROFILE\.local\bin\mempalace.exe"
     if (Test-Path $mempalaceBin) {
-        # 1. Mine transcript（后台 job，不阻塞 hook 返回）
+        # 1. Sweep 当前 session transcript（只处理单个文件，不 mine 整个目录）
         if ($transcriptPath -and (Test-Path $transcriptPath) -and $transcriptPath -match '\.json[l]?$') {
             if ($transcriptPath -notmatch '\.\./|\.\.\\') {
-                $td = Split-Path $transcriptPath -Parent
-                Start-Job -Name "mempal_mine_transcript" -ArgumentList $mempalaceBin, $td -ScriptBlock {
-                    param($bin, $dir)
-                    & $bin mine $dir --mode convos 2>&1 | Out-Null
+                Start-Job -Name "mempal_save_sweep" -ArgumentList $mempalaceBin, $transcriptPath -ScriptBlock {
+                    param($bin, $file)
+                    & $bin sweep $file 2>&1 | Out-Null
                 } | Out-Null
             }
         }

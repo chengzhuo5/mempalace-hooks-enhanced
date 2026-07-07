@@ -58,13 +58,12 @@ if (Test-Path $chromaDataPath) {
     } catch {}
 }
 
-# === 2. 自动 mine transcript（后台 job，不阻塞 compaction） ===
+# === 2. sweep 当前 session transcript（只处理单个文件，不 mine 整个目录） ===
 if ($transcriptPath -and (Test-Path $transcriptPath) -and (Test-Path $mempBin)) {
     if ($transcriptPath -match '\.json[l]?$' -and $transcriptPath -notmatch '\.\./|\.\.\\') {
-        $td = Split-Path $transcriptPath -Parent
-        Start-Job -Name "mempal_precompact_mine" -ArgumentList $mempBin, $td -ScriptBlock {
-            param($bin, $dir)
-            & $bin mine $dir --mode convos 2>&1 | Out-Null
+        Start-Job -Name "mempal_precompact_sweep" -ArgumentList $mempBin, $transcriptPath -ScriptBlock {
+            param($bin, $file)
+            & $bin sweep $file 2>&1 | Out-Null
         } | Out-Null
     }
 }

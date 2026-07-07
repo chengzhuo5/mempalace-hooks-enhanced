@@ -42,8 +42,7 @@ $backgroundScript = {
         $transcriptPath = if ($data.transcript_path) { $data.transcript_path } else { $null }
 
         if ($transcriptPath -and (Test-Path $transcriptPath)) {
-            $transcriptDir = Split-Path $transcriptPath -Parent
-            & $mempalBin mine $transcriptDir --mode convos 2>&1 | Out-Null
+            & $mempalBin sweep $transcriptPath 2>&1 | Out-Null
         }
     } catch {
         # 静默——这是后台操作
