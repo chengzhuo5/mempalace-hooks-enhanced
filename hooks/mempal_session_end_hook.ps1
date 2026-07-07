@@ -45,10 +45,6 @@ $backgroundScript = {
             $transcriptDir = Split-Path $transcriptPath -Parent
             & $mempalBin mine $transcriptDir --mode convos 2>&1 | Out-Null
         }
-
-        # 也尝试通过 hook run 做标准收尾
-        $payload = Get-Content $payloadPath -Raw -Encoding UTF8
-        $payload | & $mempalBin hook run --hook session-end --harness claude-code 2>&1 | Out-Null
     } catch {
         # 静默——这是后台操作
     } finally {

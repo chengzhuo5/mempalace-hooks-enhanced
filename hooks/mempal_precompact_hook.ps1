@@ -69,14 +69,7 @@ if ($transcriptPath -and (Test-Path $transcriptPath) -and (Test-Path $mempBin)) 
     }
 }
 
-# === 3. 调 mempalace hook run 做标准 precompact 流程 ===
-if (Test-Path $mempBin) {
-    try {
-        $hookOutput = $inputText | & $mempBin hook run --hook precompact --harness claude-code 2>&1 | Out-String
-        Write-Output $hookOutput
-    } catch {
-        Write-Output '{}'
-    }
-} else {
-    Write-Output '{}'
-}
+# === 3. 返回（mine 已由上面 Start-Job 后台执行） ===
+# 不再调用 mempalace hook run——它会额外启动一个同步 mine 进程，
+# 而且传参可能产生 --wing 空值导致无效命令。
+Write-Output '{}'
